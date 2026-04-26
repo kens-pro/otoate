@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ぜんぶクリア！おめでとう！</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=swap');
+*{box-sizing:border-box}
+:root{
+  --green:#12b876;--green2:#73e8ba;--green-dark:#0a8a56;
+  --gold:#f5a313;--gold2:#ffe27a;
+  --purple:#8855e8;--purple2:#c8a0ff;
+}
+body{
+  margin:0;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;
+  color:#1a1209;
+  overflow:hidden;
+  background:#0e1a2e;
+  position:relative;
+}
+
+/* Starfield BG */
+.starfield{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star-bg{
+  position:absolute;border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--dur) ease-in-out infinite;
+  opacity:0;
+}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:var(--op);transform:scale(1)}}
+
+/* Confetti */
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.cf{
+  position:absolute;top:-20px;
+  width:12px;height:12px;
+  border-radius:2px;
+  animation:fall var(--fdur) linear var(--fdel) infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  80%{opacity:1}
+  100%{transform:translateY(110vh) rotate(var(--frot));opacity:0}
+}
+
+/* Card */
+.card{
+  position:relative;z-index:10;
+  width:min(520px,92vw);
+  background:linear-gradient(160deg,#fffdf5 0%,#f0fff8 50%,#fff9e0 100%);
+  border-radius:36px;
+  box-shadow:0 0 0 3px #fff4,0 24px 70px #0008,0 0 80px #12b87618;
+  border:2px solid #fff8d0;
+  padding:32px 24px 28px;
+  text-align:center;
+  overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% -20%,#ffe27a30,transparent 60%);
+  pointer-events:none;
+}
+
+/* Trophy */
+.trophy{
+  font-size:clamp(64px,18vw,96px);
+  display:block;
+  margin:0 auto 4px;
+  filter:drop-shadow(0 4px 16px #f5a31350);
+  animation:trophyFloat 2.5s ease-in-out infinite;
+}
+@keyframes trophyFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+
+/* Stars row */
+.star-row{
+  font-size:28px;letter-spacing:.1em;
+  margin:0 0 6px;
+  animation:starRow 1s ease-in-out infinite alternate;
+}
+@keyframes starRow{from{filter:brightness(1)}to{filter:brightness(1.4)}}
+
+/* Main heading */
+.main-heading{
+  margin:6px 0 8px;
+  font-weight:900;
+  line-height:1.05;
+}
+.main-heading span{
+  display:block;
+  font-size:clamp(48px,14vw,82px);
+  background:linear-gradient(135deg,#0a9050,#12b876,#73e8ba,#12b876);
+  background-size:200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 0 #0a905040);
+  animation:shimmer 2.5s linear infinite;
+}
+@keyframes shimmer{0%{background-position:100%}100%{background-position:-100%}}
+.sub-heading{
+  display:block;
+  font-size:clamp(22px,7vw,34px);
+  color:#f5a313;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-shadow:0 2px 0 #c07800;
+  margin-top:2px;
+}
+
+/* Message */
+.message{
+  font-size:clamp(15px,4vw,18px);
+  line-height:1.85;
+  color:#2a4030;
+  background:linear-gradient(135deg,#e8fff5,#f0ffe8);
+  border-radius:20px;
+  border:2px solid #b8f0d0;
+  padding:14px 16px;
+  margin:14px 0;
+  position:relative;
+}
+.message::before{content:'🎵';position:absolute;left:-1px;top:-14px;font-size:24px}
+.message b{color:#0a7050}
+
+/* Emoji row */
+.emoji-row{
+  font-size:32px;letter-spacing:.08em;
+  margin:10px 0 14px;
+  display:block;
+}
+.emoji-row span{display:inline-block;animation:eachBounce 1.2s ease-in-out infinite}
+.emoji-row span:nth-child(1){animation-delay:0s}
+.emoji-row span:nth-child(2){animation-delay:.15s}
+.emoji-row span:nth-child(3){animation-delay:.30s}
+.emoji-row span:nth-child(4){animation-delay:.45s}
+.emoji-row span:nth-child(5){animation-delay:.60s}
+@keyframes eachBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* Buttons */
+.btns{display:grid;gap:12px}
+.btn-main{
+  border:0;border-radius:22px;
+  background:linear-gradient(145deg,#f5a313,#ffe27a);
+  padding:20px 16px;
+  font-size:clamp(18px,5vw,22px);
+  font-weight:900;color:#33190a;
+  letter-spacing:.05em;
+  box-shadow:0 6px 0 #c07800,0 12px 28px #f5a31340;
+  cursor:pointer;text-decoration:none;display:block;
+  transition:transform .1s,box-shadow .1s;
+  animation:btnPulse 2.2s ease-in-out infinite;
+}
+.btn-main:active{transform:translateY(4px)!important;box-shadow:0 2px 0 #c07800,0 4px 10px #f5a31320!important;animation:none}
+@keyframes btnPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px);box-shadow:0 8px 0 #c07800,0 16px 32px #f5a31348}}
+.btn-ghost{
+  border:2px solid #d8e8d8;background:#f8fff8;border-radius:18px;
+  padding:14px 16px;font-size:16px;font-weight:900;color:#2a5040;
+  cursor:pointer;text-decoration:none;display:block;
+  transition:background .15s;
+}
+.btn-ghost:hover{background:#eeffee}
+
+/* Share badge */
+.badge{
+  display:inline-block;
+  background:linear-gradient(135deg,#8855e8,#c8a0ff);
+  border-radius:999px;padding:6px 16px;
+  font-size:13px;font-weight:900;color:#fff;
+  margin-bottom:16px;
+  letter-spacing:.04em;
+  box-shadow:0 3px 12px #8855e840;
+}
+
+@media(min-width:440px){
+  .btns{grid-template-columns:1fr 1fr}
+  .btn-main{grid-column:1/3}
+}
+</style>
+</head>
+<body>
+
+<!-- Starfield -->
+<div class="starfield" id="starfield"></div>
+<!-- Confetti -->
+<div class="confetti-wrap" id="confetti"></div>
+
+<main class="card">
+  <span class="trophy">🏆</span>
+  <div class="star-row">⭐ ⭐ ⭐ ⭐ ⭐</div>
+
+  <div class="main-heading">
+    <span>ぜんぶ<br>クリア！</span>
+    <span class="sub-heading">おめでとう！</span>
+  </div>
+
+  <span class="badge">✨ ぜんもん せいかい チャレンジ かんりょう ✨</span>
+
+  <div class="message">
+    よく きいて、さいごまで がんばりました。<br>
+    きょうの <b>おみみ</b> は きっと ぐんと そだちました。<br>
+    ママや パパに じまんしてみよう！🎉
+  </div>
+
+  <span class="emoji-row">
+    <span>🎊</span><span>🌟</span><span>🎵</span><span>🌈</span><span>🎉</span>
+  </span>
+
+  <div class="btns">
+    <a class="btn-main" href="index.html" onclick="localStorage.setItem('otoate_lv','1');localStorage.setItem('otoate_i','0')">
+      🔄 もういちど あそぶ
+    </a>
+    <button class="btn-ghost" onclick="endGame()">
+      👋 きょうは おわり
+    </button>
+  </div>
+</main>
+
+<script>
+// Starfield
+const sf=document.getElementById('starfield');
+for(let k=0;k<60;k++){
+  const d=document.createElement('div');d.className='star-bg';
+  const sz=Math.random()*3+1;
+  d.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${1.5+Math.random()*3}s;--op:${.3+Math.random()*.7};animation-delay:${Math.random()*4}s`;
+  sf.appendChild(d);
+}
+
+// Confetti
+const cc=document.getElementById('confetti');
+const colors=['#f5a313','#12b876','#8855e8','#f0443a','#3a7ef5','#e8c000','#ff6090','#00d0b0'];
+for(let k=0;k<50;k++){
+  const d=document.createElement('div');d.className='cf';
+  const c=colors[Math.floor(Math.random()*colors.length)];
+  const sz=8+Math.random()*14;
+  d.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:${c};border-radius:${Math.random()>.5?'50%':'3px'};--fdur:${2+Math.random()*4}s;--fdel:${Math.random()*5}s;--frot:${Math.random()*720-360}deg;opacity:${.7+Math.random()*.3}`;
+  cc.appendChild(d);
+}
+
+// Celebration sound
+try{
+  const ac=new(window.AudioContext||window.webkitAudioContext)();
+  function t(f,s,l,type='triangle',v=.38){
+    const now=ac.currentTime+s;
+    const osc=ac.createOscillator(),g=ac.createGain();
+    osc.type=type;osc.frequency.setValueAtTime(f,now);
+    g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(v,now+.015);
+    g.gain.exponentialRampToValueAtTime(.001,now+l);
+    osc.connect(g);g.connect(ac.destination);osc.start(now);osc.stop(now+l+.05);
+  }
+  [[523,0,.16],[659,.16,.16],[784,.32,.16],[1047,.50,.36],[784,1.0,.16],[1047,1.16,.16],[1319,1.34,.48],[1568,1.92,.58],[2093,2.4,.7],[2637,3.0,.8]].forEach(n=>t(n[0],n[1],n[2]));
+  t(880,.6,.15,'sine',.30);t(1320,1.5,.15,'sine',.28);t(1760,2.1,.18,'sine',.25);
+}catch(e){}
+
+
+// スマホで自動音が止まる場合に備え、最初に画面をタップした時もお祝い音を鳴らします。
+document.addEventListener('pointerdown',()=>{try{if(!window.__otoateOmedetouSound){window.__otoateOmedetouSound=true;const ac=new(window.AudioContext||window.webkitAudioContext)();function tt(f,s,l){const now=ac.currentTime+s;const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(.32,now+.015);g.gain.exponentialRampToValueAtTime(.001,now+l);o.connect(g);g.connect(ac.destination);o.start(now);o.stop(now+l+.05)}[[523,0,.12],[659,.13,.12],[784,.26,.12],[1047,.42,.38],[1319,.78,.45]].forEach(n=>tt(n[0],n[1],n[2]));}}catch(e){}},{once:true});
+
+function endGame(){
+  document.body.innerHTML=`
+  <main class="card" style="z-index:10;position:relative">
+    <span style="font-size:64px;display:block;margin-bottom:12px">👋</span>
+    <h1 style="font-size:clamp(36px,12vw,60px);font-weight:900;margin:0 0 12px;color:#0a7050">またね！</h1>
+    <p style="font-size:18px;line-height:1.8;color:#2a4030;margin:0 0 20px">きょうは ここまで。<br>ページを とじて だいじょうぶです。<br>またあそぼうね！</p>
+    <a href="index.html" style="display:block;border:0;border-radius:20px;background:linear-gradient(145deg,#12b876,#73e8ba);padding:18px;font-size:20px;font-weight:900;color:#fff;text-decoration:none;box-shadow:0 5px 0 #0a7050">また あそぶ</a>
+  </main>`;
+}
+</script>
+</body>
+</html>
