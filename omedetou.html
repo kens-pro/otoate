@@ -13,13 +13,16 @@
   --purple:#8855e8;--purple2:#c8a0ff;
 }
 body{
-  margin:0;min-height:100vh;
-  display:flex;align-items:center;justify-content:center;
+  margin:0;min-height:100svh;
+  display:flex;align-items:flex-start;justify-content:center;
   font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;
   color:#1a1209;
-  overflow:hidden;
+  overflow-x:hidden;
+  overflow-y:auto;
   background:#0e1a2e;
   position:relative;
+  padding:clamp(10px,3vh,24px) 12px calc(22px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling:touch;
 }
 
 /* Starfield BG */
@@ -49,14 +52,15 @@ body{
 /* Card */
 .card{
   position:relative;z-index:10;
-  width:min(520px,92vw);
+  width:min(520px,94vw);
   background:linear-gradient(160deg,#fffdf5 0%,#f0fff8 50%,#fff9e0 100%);
-  border-radius:36px;
-  box-shadow:0 0 0 3px #fff4,0 24px 70px #0008,0 0 80px #12b87618;
+  border-radius:30px;
+  box-shadow:0 0 0 3px #fff4,0 20px 56px #0008,0 0 80px #12b87618;
   border:2px solid #fff8d0;
-  padding:32px 24px 28px;
+  padding:clamp(18px,4.2vw,28px) clamp(16px,4vw,24px) clamp(18px,4vw,26px);
   text-align:center;
   overflow:hidden;
+  margin:0 auto;
 }
 .card::before{
   content:'';position:absolute;inset:0;
@@ -66,7 +70,7 @@ body{
 
 /* Trophy */
 .trophy{
-  font-size:clamp(64px,18vw,96px);
+  font-size:clamp(52px,15vw,84px);
   display:block;
   margin:0 auto 4px;
   filter:drop-shadow(0 4px 16px #f5a31350);
@@ -90,7 +94,7 @@ body{
 }
 .main-heading span{
   display:block;
-  font-size:clamp(48px,14vw,82px);
+  font-size:clamp(40px,12vw,72px);
   background:linear-gradient(135deg,#0a9050,#12b876,#73e8ba,#12b876);
   background-size:200%;
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
@@ -100,7 +104,7 @@ body{
 @keyframes shimmer{0%{background-position:100%}100%{background-position:-100%}}
 .sub-heading{
   display:block;
-  font-size:clamp(22px,7vw,34px);
+  font-size:clamp(20px,6vw,30px);
   color:#f5a313;
   font-weight:900;
   letter-spacing:.08em;
@@ -110,14 +114,14 @@ body{
 
 /* Message */
 .message{
-  font-size:clamp(15px,4vw,18px);
-  line-height:1.85;
+  font-size:clamp(14px,3.8vw,17px);
+  line-height:1.72;
   color:#2a4030;
   background:linear-gradient(135deg,#e8fff5,#f0ffe8);
   border-radius:20px;
   border:2px solid #b8f0d0;
-  padding:14px 16px;
-  margin:14px 0;
+  padding:13px 14px;
+  margin:12px 0;
   position:relative;
 }
 .message::before{content:'🎵';position:absolute;left:-1px;top:-14px;font-size:24px}
@@ -172,6 +176,29 @@ body{
   box-shadow:0 3px 12px #8855e840;
 }
 
+
+.line-note{
+  font-size:clamp(13px,3.5vw,15px);
+  line-height:1.6;
+  color:#4a3c30;
+  margin:8px 0 12px;
+}
+.line-note b{color:#0a8a56}
+.btn-main.line-cta{
+  background:linear-gradient(145deg,#12b876,#73e8ba);
+  color:#08351f;
+  box-shadow:0 6px 0 #0a8a56,0 12px 28px #12b87645;
+}
+.btn-main.line-cta:active{box-shadow:0 2px 0 #0a8a56,0 4px 10px #12b87625!important}
+.btn-ghost.restart-btn{background:#fffaf0;border-color:#f4d28c;color:#63410b}
+.btn-ghost.end-btn{background:#f8fff8;border-color:#d8e8d8;color:#2a5040}
+.small-caution{
+  font-size:12px;
+  line-height:1.5;
+  color:#6a5b4c;
+  margin-top:8px;
+}
+
 @media(min-width:440px){
   .btns{grid-template-columns:1fr 1fr}
   .btn-main{grid-column:1/3}
@@ -206,17 +233,43 @@ body{
     <span>🎊</span><span>🌟</span><span>🎵</span><span>🌈</span><span>🎉</span>
   </span>
 
+  <p class="line-note">
+    もっと親子で遊びたい方へ。<br>
+    LINEで <b>「親子でできる おうち音あそびセット」</b> をお届けしています。<br>
+    音あて追加問題と、おうちでできる音感・リズム感あそび15選を受け取れます。
+  </p>
+
   <div class="btns">
-    <a class="btn-main" href="index.html" onclick="localStorage.setItem('otoate_lv','1');localStorage.setItem('otoate_i','0')">
+    <a class="btn-main line-cta" href="#" onclick="goLine(event)">
+      🎁 おうち音あそびセットをLINEで受け取る
+    </a>
+    <a class="btn-ghost restart-btn" href="index.html" onclick="localStorage.setItem('otoate_lv','1');localStorage.setItem('otoate_i','0')">
       🔄 もういちど あそぶ
     </a>
-    <button class="btn-ghost" onclick="endGame()">
+    <button class="btn-ghost end-btn" onclick="endGame()">
       👋 きょうは おわり
     </button>
   </div>
+  <p class="small-caution">※LINE登録後、親子でできる音あそび情報をお届けします。</p>
 </main>
 
 <script>
+// LINE登録URL：本番のURLに差し替えてください。例）https://lin.ee/xxxxx
+const lineUrl = '';
+function goLine(e){
+  if(e) e.preventDefault();
+  if(!lineUrl){
+    alert('LINE登録URLが未設定です。コード内の lineUrl にURLを入れてください。');
+    return;
+  }
+  try{
+    if(typeof gtag === 'function'){
+      gtag('event','line_click_otoate_clear',{event_category:'engagement',event_label:'otoate_clear_line'});
+    }
+  }catch(err){}
+  location.href = lineUrl;
+}
+
 // Starfield
 const sf=document.getElementById('starfield');
 for(let k=0;k<60;k++){
@@ -259,10 +312,11 @@ document.addEventListener('pointerdown',()=>{try{if(!window.__otoateOmedetouSoun
 function endGame(){
   document.body.innerHTML=`
   <main class="card" style="z-index:10;position:relative">
-    <span style="font-size:64px;display:block;margin-bottom:12px">👋</span>
-    <h1 style="font-size:clamp(36px,12vw,60px);font-weight:900;margin:0 0 12px;color:#0a7050">またね！</h1>
-    <p style="font-size:18px;line-height:1.8;color:#2a4030;margin:0 0 20px">きょうは ここまで。<br>ページを とじて だいじょうぶです。<br>またあそぼうね！</p>
-    <a href="index.html" style="display:block;border:0;border-radius:20px;background:linear-gradient(145deg,#12b876,#73e8ba);padding:18px;font-size:20px;font-weight:900;color:#fff;text-decoration:none;box-shadow:0 5px 0 #0a7050">また あそぶ</a>
+    <span style="font-size:58px;display:block;margin-bottom:10px">👋</span>
+    <h1 style="font-size:clamp(34px,10vw,54px);font-weight:900;margin:0 0 10px;color:#0a7050">またね！</h1>
+    <p style="font-size:17px;line-height:1.75;color:#2a4030;margin:0 0 14px">きょうは ここまで。<br>また親子であそんでくださいね。</p>
+    <a href="#" onclick="goLine(event)" class="btn-main line-cta" style="margin-bottom:12px">🎁 おうち音あそびセットをLINEで受け取る</a>
+    <a href="index.html" style="display:block;border:0;border-radius:18px;background:#f8fff8;border:2px solid #d8e8d8;padding:15px;font-size:18px;font-weight:900;color:#2a5040;text-decoration:none">🔄 また あそぶ</a>
   </main>`;
 }
 </script>
